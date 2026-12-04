@@ -66,6 +66,7 @@ class Encryption:
 @route
 def index(state:State)->Page:
     return Page(state,["Welcome to the steganography site, please select if youd want to decrypt or encrypt a message.",
+                       "\n",
                        Button("Encrypt Message", encrypt),
                        Button("Decrypt Message",decrypt)
                        ])
@@ -73,10 +74,14 @@ def index(state:State)->Page:
 @route
 def encrypt(state:State)->Page:
     return Page(state, [Image("original.png"),
+                        "\n",
                         "Encrypt Message into this image?",
+                        "\n",
                         Button("Back",index),
+                        "\n",
                         TextBox("Encryptionmessage","Insert Message to encrypt"),
                         TextBox("Encryptioncode","Insert Password to encrypt by"),
+                        "\n",
                         Button("Encrypt!",encryptionresult)
                         ])
 
@@ -84,7 +89,9 @@ def encrypt(state:State)->Page:
 def decrypt(state:State)->Page:
     return Page(state, ["Decrypt Message?",
                         Button("Back",index),
+                        "\n",
                         TextBox("Decryptioncode","Insert Decryption Code"),
+                        "\n",
                         Button("Decrypt",decryptresult)
                         ])
 
